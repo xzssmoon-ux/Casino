@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🎰 MYSTIC SPIN | Элитное казино с балансом</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0c12 0%, #141a2c 100%);
+            font-family: 'Segoe UI', 'Poppins', 'Orbitron', system-ui, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* главный контейнер — лукc казино */
+        .casino-luxury {
+            background: radial-gradient(ellipse at 30% 20%, #1f1b2e, #0b0a14);
+            border-radius: 80px;
+            padding: 30px 30px 45px;
+            box-shadow: 0 35px 55px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.6);
+            max-width: 800px;
+            width: 100%;
+            transition: all 0.2s;
+        }
+
+        /* экран барабанов */
+        .slot-machine {
+            background: #03010ae0;
+            backdrop-filter: blur(12px);
+            border-radius: 65px;
+            padding: 25px 20px;
+            margin-bottom: 30px;
+            border: 1px solid #c9a03d;
+            box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.7), 0 15px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .reels-panel {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .slot-reel {
+            background: #0b0b12;
+            border-radius: 40px;
+            padding: 20px 15px;
+            width: 130px;
+            text-align: center;
+            transition: all 0.2s;
+            border-bottom: 4px solid #f5b642;
+            box-shadow: inset 0 0 10px #00000055, 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .reel-symbol {
+            font-size: 5rem;
+            display: block;
+            filter: drop-shadow(0 6px 8px black);
+            transition: transform 0.2s;
+        }
+
+        /* анимация вращения */
+        .spin-blink {
+            animation: slotShake 0.2s cubic-bezier(0.4, 1.2, 0.8, 1) 2;
+        }
+
+        @keyframes slotShake {
+            0% { transform: scale(1) rotate(0deg); opacity: 1; }
+            50% { transform: scale(0.85) rotate(4deg); opacity: 0.7; filter: blur(1px);}
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        /* информационная панель роскошь */
+        .stats-panel {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            background: #0e0c1ae0;
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            padding: 18px 25px;
+            margin-bottom: 30px;
+            border: 1px solid #dbb45c;
+        }
+
+        .stat-card {
+            background: #00000066;
+            padding: 8px 24px;
+            border-radius: 50px;
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ebc27a;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            font-family: 'Monaco', monospace;
+            color: #ffea9e;
+            text-shadow: 0 2px 3px black;
+        }
+
+        .win-highlight {
+            color: #f5ffa0;
+            text-shadow: 0 0 8px #ffd966;
+        }
+
+        /* кнопки стильные */
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .btn-gold {
+            background: linear-gradient(145deg, #e9b13b, #b47c2e);
+            border: none;
+            padding: 14px 32px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            color: #201c0c;
+            cursor: pointer;
+            transition: 0.08s linear;
+            box-shadow: 0 7px 0 #6f421c;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-gold:active {
+            transform: translateY(4px);
+            box-shadow: 0 3px 0 #6f421c;
+        }
+
+        .btn-gold:disabled {
+            opacity: 0.5;
+            transform: translateY(0);
+            cursor: not-allowed;
+        }
+
+        .btn-dark {
+            background: linear-gradient(145deg, #2a2a3c, #12121c);
+            box-shadow: 0 7px 0 #04040c;
+            color: #ffeaac;
+            border: 1px solid #a88632;
+        }
+
+        /* таблица выигрышей */
+        .odds-board {
+            background: #00000077;
+            border-radius: 50px;
+            padding: 14px 12px;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .odds-title {
+            font-size: 0.75rem;
+            color: #fad974;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .odds-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .odds-item {
+            background: #2c2416;
+            padding: 4px 12px;
+            border-radius: 50px;
+            color: #ffdfa5;
+        }
+
+        .message-area-lux {
+            margin-top: 24px;
+            background: #010108aa;
+            border-radius: 50px;
+            padding: 14px 18px;
+            text-align: center;
+            font-weight: 500;
+            color: #ffecb3;
+            backdrop-filter: blur(5px);
+            transition: 0.2s;
+        }
+
+        @media (max-width: 600px) {
+            .slot-reel {
+                width: 85px;
+                padding: 12px 8px;
+            }
+            .reel-symbol {
+                font-size: 3.5rem;
+            }
+            .btn-gold {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            .stat-value {
+                font-size: 1.5rem;
+            }
+            .casino-luxury {
+                padding: 20px 18px 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="casino-luxury">
+    <div class="slot-machine">
+        <div class="reels-panel">
+            <div class="slot-reel" id="reelContainer1">
+                <span class="reel-symbol" id="symbol1">💎</span>
+            </div>
+            <div class="slot-reel" id="reelContainer2">
+                <span class="reel-symbol" id="symbol2">💎</span>
+            </div>
+            <div class="slot-reel" id="reelContainer3">
+                <span class="reel-symbol" id="symbol3">💎</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-panel">
+        <div class="stat-card">
+            <div class="stat-label">💰 БАЛАНС</div>
+            <div class="stat-value" id="balanceValue">2500</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">🎲 СТАВКА</div>
+            <div class="stat-value" id="betValue">100</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">🏆 ПОСЛЕДНИЙ ВЫИГРЫШ</div>
+            <div class="stat-value" id="lastWinValue">0</div>
+        </div>
+    </div>
+
+    <div class="action-buttons">
+        <button class="btn-gold" id="spinMainBtn"><i class="fas fa-dice-d6"></i> SPIN!</button>
+        <button class="btn-gold btn-dark" id="incBetBtn">➕ Повысить ставку</button>
+        <button class="btn-gold btn-dark" id="decBetBtn">➖ Понизить ставку</button>
+        <button class="btn-gold btn-dark" id="resetGameBtn">🔄 РЕСТАРТ</button>
+    </div>
+
+    <div class="odds-board">
+        <div class="odds-title">✨ ВЫИГРЫШНЫЕ КОМБИНАЦИИ ✨</div>
+        <div class="odds-grid">
+            <span class="odds-item">💎💎💎 x25</span>
+            <span class="odds-item">👑👑👑 x50 ДЖЕКПОТ</span>
+            <span class="odds-item">🍀🍀🍀 x15</span>
+            <span class="odds-item">🔥🔥🔥 x12</span>
+            <span class="odds-item">🌟🌟🌟 x20</span>
+            <span class="odds-item">🎲🎲🎲 x8</span>
+            <span class="odds-item">🔮🔮🔮 x10</span>
+        </div>
+        <div style="font-size: 0.7rem; margin-top: 10px; color: #e7cf94;">⭐ Два одинаковых символа = возврат 40% от ставки ⭐</div>
+    </div>
+
+    <div class="message-area-lux" id="globalMsg">
+        🎰 Добро пожаловать в MYSTIC SPIN! Удача на твоей стороне. 🎰
+    </div>
+</div>
+
+<script>
+    // ---------- НАБОР СИМВОЛОВ С МНОЖИТЕЛЯМИ ----------
+    const SYMBOLS_SET = [
+        { emoji: "💎", name: "diamond", multiplier: 25 },
+        { emoji: "👑", name: "crown", multiplier: 50 },
+        { emoji: "🍀", name: "clover", multiplier: 15 },
+        { emoji: "🔥", name: "fire", multiplier: 12 },
+        { emoji: "🌟", name: "star", multiplier: 20 },
+        { emoji: "🎲", name: "dice", multiplier: 8 },
+        { emoji: "🔮", name: "crystal", multiplier: 10 }
+    ];
+
+    // Игровое состояние
+    let playerBalance = 2500;       // стартовый баланс
+    let currentBet = 100;           // текущая ставка
+    let lastWinAmount = 0;
+    let isSpinningNow = false;       // блокировка во время вращения
+
+    // DOM элементы
+    const symbolEls = {
+        1: document.getElementById('symbol1'),
+        2: document.getElementById('symbol2'),
+        3: document.getElementById('symbol3')
+    };
+    const balanceSpan = document.getElementById('balanceValue');
+    const betSpan = document.getElementById('betValue');
+    const lastWinSpan = document.getElementById('lastWinValue');
+    const msgDiv = document.getElementById('globalMsg');
+    
+    const spinBtn = document.getElementById('spinMainBtn');
+    const incBtn = document.getElementById('incBetBtn');
+    const decBtn = document.getElementById('decBetBtn');
+    const resetBtn = document.getElementById('resetGameBtn');
+
+    // ---- вспомогательные функции UI ----
+    function updateMainUI() {
+        balanceSpan.innerText = Math.floor(playerBalance);
+        betSpan.innerText = currentBet;
+        lastWinSpan.innerText = lastWinAmount;
+        if (lastWinAmount > 0) {
+            lastWinSpan.classList.add('win-highlight');
+            setTimeout(() => lastWinSpan.classList.remove('win-highlight'), 500);
+        }
+    }
+
+    function setMessage(text, isError = false) {
+        msgDiv.innerHTML = text;
+        msgDiv.style.color = isError ? "#ffbca3" : "#fff2cf";
+        msgDiv.style.background = isError ? "#440d0daa" : "#010108aa";
+        setTimeout(() => {
+            if (msgDiv.innerHTML === text) {
+                // просто оставляем, но можно сменить на нейтральное через 2.5 сек, если не было нового
+                if (!isError && text !== "🎰 Добро пожаловать в MYSTIC SPIN! Удача на твоей стороне. 🎰") {
+                    setTimeout(() => {
+                        if (msgDiv.innerHTML === text) msgDiv.innerHTML = "✨ Сделай следующий спин и поймай удачу! ✨";
+                    }, 2200);
+                }
+            }
+        }, 2800);
+    }
+
+    // анимация одного барабана + эффект "мерцания"
+    function animateReelWithRandom(reelId, finalSymbol, callback) {
+        const symbolSpan = symbolEls[reelId];
+        if (!symbolSpan) return callback && callback();
+        let iterations = 0;
+        const maxIter = 9;   // быстрая смена символов
+        const interval = setInterval(() => {
+            const randomSym = SYMBOLS_SET[Math.floor(Math.random() * SYMBOLS_SET.length)];
+            symbolSpan.innerText = randomSym.emoji;
+            symbolSpan.classList.add('spin-blink');
+            setTimeout(() => symbolSpan.classList.remove('spin-blink'), 90);
+            iterations++;
+            if (iterations >= maxIter) {
+                clearInterval(interval);
+                symbolSpan.innerText = finalSymbol.emoji;
+                symbolSpan.classList.add('spin-blink');
+                setTimeout(() => symbolSpan.classList.remove('spin-blink'), 150);
+                if (callback) callback();
+            }
+        }, 65);
+    }
+
+    // анимация всех трёх барабанов последовательно, создает эффект "слота"
+    function animateAllReels(finalSymbols, onComplete) {
+        let step = 0;
+        function animateNext() {
+            if (step >= 3) {
+                if (onComplete) onComplete();
+                return;
+            }
+            const reelId = step + 1;
+            animateReelWithRandom(reelId, finalSymbols[step], () => {
+                step++;
+                animateNext();
+            });
+        }
+        animateNext();
+    }
+
+    // ---- Логика выигрыша по 3 символам + бонус за пару ----
+    function calculateWinAmount(symbolsArray, betAmount) {
+        const [symA, symB, symC] = symbolsArray;
+        // случай всех трёх одинаковых
+        if (symA.emoji === symB.emoji && symB.emoji === symC.emoji) {
+            const multiplier = symA.multiplier;
+            const win = betAmount * multiplier;
+            return { winValue: win, description: `ТРИ ${symA.emoji} ${symA.emoji} ${symA.emoji}  (x${multiplier})! ДЖЕКПОТ-КОМБО!`, bigWin: true };
+        }
+        
+        // два одинаковых — возврат 40% от ставки (округляем вниз, но не менее 1)
+        if (symA.emoji === symB.emoji || symB.emoji === symC.emoji || symA.emoji === symC.emoji) {
+            let refund = Math.floor(betAmount * 0.4);
+            if (refund < 1 && betAmount >= 1) refund = 1;
+            let pairSymbol = "";
+            if (symA.emoji === symB.emoji) pairSymbol = symA.emoji;
+            else if (symB.emoji === symC.emoji) pairSymbol = symB.emoji;
+            else if (symA.emoji === symC.emoji) pairSymbol = symA.emoji;
+            return { winValue: refund, description: `Пара ${pairSymbol}${pairSymbol} ! Возврат 40% ставки (${refund} монет)`, bigWin: false };
+        }
+        
+        // проигрыш
+        return { winValue: 0, description: `😔 Нет совпадений... Повезёт в следующий раз!`, bigWin: false };
+    }
+    
+    // Основной спин
+    async function performSpin() {
+        if (isSpinningNow) {
+            setMessage("🌀 Барабаны уже крутятся, подождите секунду!", true);
+            return;
+        }
+        
+        // валидация ставки и баланса
+        if (currentBet <= 0) {
+            setMessage("⚠️ Ставка должна быть больше 0! Используйте кнопки +/-", true);
+            return;
+        }
+        if (playerBalance < currentBet) {
+            setMessage(`❌ Не хватает средств! Баланс: ${playerBalance}, а ставка: ${currentBet}. Сделайте рестарт или уменьшите ставку.`, true);
+            return;
+        }
+        
+        // списываем ставку
+        playerBalance -= currentBet;
+        updateMainUI();
+        
+        // генерируем случайные символы
+        const getRandomSym = () => SYMBOLS_SET[Math.floor(Math.random() * SYMBOLS_SET.length)];
+        const resultSymbols = [getRandomSym(), getRandomSym(), getRandomSym()];
+        
+        // блокируем интерфейс
+        isSpinningNow = true;
+        spinBtn.disabled = true;
+        incBtn.disabled = true;
+        decBtn.disabled = true;
+        resetBtn.disabled = true;
+        
+        // запускаем красивую анимацию последовательных барабанов
+        animateAllReels(resultSymbols, () => {
+            // после анимации считаем выигрыш
+            const winData = calculateWinAmount(resultSymbols, currentBet);
+            const winAmount = winData.winValue;
+            
+            if (winAmount > 0) {
+                playerBalance += winAmount;
+                lastWinAmount = winAmount;
+                setMessage(`🎉🎉 ${winData.description} Вы выиграли ${winAmount} монет! 🎉🎉`, false);
+                // визуальный эффект победы
+                const slotMachineDiv = document.querySelector('.slot-machine');
+                slotMachineDiv.style.transition = '0.2s';
+                slotMachineDiv.style.boxShadow = 'inset 0 0 18px gold, 0 0 20px rgba(255,215,0,0.8)';
+                setTimeout(() => {
+                    slotMachineDiv.style.boxShadow = 'inset 0 0 25px rgba(0, 0, 0, 0.7), 0 15px 25px rgba(0, 0, 0, 0.4)';
+                }, 450);
+            } else {
+                lastWinAmount = 0;
+                setMessage(`💔 ${winData.description} Проигрыш ${currentBet} монет. Не сдавайся!`, false);
+            }
+            
+            updateMainUI();
+            
+            // проверка банкротства
+            if (playerBalance <= 0) {
+                setMessage("💀 БАНКРОТСТВО! Нажмите «РЕСТАРТ», чтобы начать игру заново 💀", true);
+                spinBtn.disabled = true;
+                incBtn.disabled = true;
+                decBtn.disabled = true;
+                resetBtn.disabled = false;
+                isSpinningNow = false;
+                return;
+            }
+            
+            // если ставка больше баланса, автоматически подгоняем ставку под баланс (но не меньше 10)
+            if (currentBet > playerBalance && playerBalance > 0) {
+                let newSuggested = Math.max(10, Math.floor(playerBalance / 2));
+                if (newSuggested > playerBalance) newSuggested = playerBalance;
+                if (newSuggested < 5) newSuggested = 5;
+                currentBet = newSuggested;
+                updateMainUI();
+                setMessage(`⚙️ Ставка автоматически снижена до ${currentBet} из-за низкого баланса.`, false);
+            }
+            
+            // разблокировка кнопок
+            spinBtn.disabled = false;
+            incBtn.disabled = false;
+            decBtn.disabled = false;
+            resetBtn.disabled = false;
+            isSpinningNow = false;
+            
+            // дополнительная проверка, если баланс = 0 но сброс ещё не нажат
+            if (playerBalance === 0) {
+                spinBtn.disabled = true;
+                incBtn.disabled = true;
+                decBtn.disabled = true;
+                setMessage("💎 Вы проиграли все монеты! Нажмите РЕСТАРТ 💎", true);
+            }
+        });
+    }
+    
+    // изменение ставки с проверками
+    function increaseBetFunc() {
+        if (isSpinningNow) {
+            setMessage("Спин активен, подождите!", true);
+            return;
+        }
+        let step = 25;
+        let newBet = currentBet + step;
+        if (playerBalance > 0 && newBet > playerBalance && playerBalance > 0) {
+            newBet = playerBalance;
+        }
+        if (newBet > 1000) newBet = 1000;   // максимальная ставка 1000
+        if (newBet < 10) newBet = 10;
+        if (newBet <= 0) newBet = 10;
+        if (playerBalance === 0) {
+            setMessage("Сначала рестартните игру, баланс нулевой", true);
+            return;
+        }
+        currentBet = newBet;
+        updateMainUI();
+        setMessage(`💰 Ставка увеличена до ${currentBet}`, false);
+    }
+    
+    function decreaseBetFunc() {
+        if (isSpinningNow) {
+            setMessage("Спин активен, подождите!", true);
+            return;
+        }
+        let step = 25;
+        let newBet = currentBet - step;
+        if (newBet < 10) newBet = 10;
+        if (newBet > playerBalance && playerBalance > 0) newBet = playerBalance;
+        if (newBet <= 0) newBet = 10;
+        currentBet = newBet;
+        updateMainUI();
+        setMessage(`🔻 Ставка понижена до ${currentBet}`, false);
+    }
+    
+    function fullReset() {
+        if (isSpinningNow) {
+            setMessage("Дождитесь окончания вращения", true);
+            return;
+        }
+        playerBalance = 2500;
+        currentBet = 100;
+        lastWinAmount = 0;
+        // сброс символов на бриллианты (элегантно)
+        symbolEls[1].innerText = "💎";
+        symbolEls[2].innerText = "💎";
+        symbolEls[3].innerText = "💎";
+        updateMainUI();
+        setMessage("🔄 ИГРА ПЕРЕЗАПУЩЕНА! Баланс 2500, ставка 100. Пусть фортуна улыбнётся!", false);
+        spinBtn.disabled = false;
+        incBtn.disabled = false;
+        decBtn.disabled = false;
+        resetBtn.disabled = false;
+    }
+    
+    // --- привязка событий ---
+    function bindEvents() {
+        spinBtn.addEventListener('click', performSpin);
+        incBtn.addEventListener('click', increaseBetFunc);
+        decBtn.addEventListener('click', decreaseBetFunc);
+        resetBtn.addEventListener('click', fullReset);
+    }
+    
+    // --- инициализация ---
+    function initGame() {
+        bindEvents();
+        updateMainUI();
+        // случайный приветственный символ
+        symbolEls[1].innerText = "💎";
+        symbolEls[2].innerText = "👑";
+        symbolEls[3].innerText = "🍀";
+        setTimeout(() => {
+            symbolEls[1].innerText = "💎";
+            symbolEls[2].innerText = "💎";
+            symbolEls[3].innerText = "💎";
+        }, 800);
+        setMessage("🎰 MYSTIC SPIN готов! Крути барабаны и выигрывай джекпоты! 🎰", false);
+    }
+    
+    initGame();
+</script>
+<!-- иконки FontAwesome для красоты (опционально) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</body>
+</html>
